@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>MyPictures</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+:root{
+    /* Update path or URL as needed */
+    --bg-url: url(./images/about.jpg);
+}
+
+/* Ensure full viewport coverage on all modern browsers */
+html, body{
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh; /* stable viewport on mobile */
+  background: #fff;   /* fallback while image loads */
+  line-height: 1.3;
+  color: fff;
+  font-family:
+  system-ui,
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  Roboto,
+  Helvetica,
+  Arial,
+  sans-serif;
+}
+
+/* Fixed background layer for reliable full-cover behaviour */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--bg-url);
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-color: #000;
+  background-size: contain;          /* fills screen, crops if needed */
+  transform: translateZ(0);        /* GPU stability on some devices */
+  will-change: transform;
+
+}
+
+/* Very tall screens (phones in portrait): avoid aggressive side-cropping */
+@media (max-aspect-ratio: 3/4){
+  body::before{ background-size: contain; }
+}
+
+/* Very wide screens (ultrawide monitors): avoid aggressive top/bottom crop */
+@media (min-aspect-ratio: 21/9){
+  body::before{ background-size: contain; }
+}
+
+a{
+  color: #fff;
+  text-decoration: underline;
+}
+
+a:hover,
+a:focus{
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.h-center {
+  display: flex;
+  justify-content: center; /* horizontal centring */
+}
+
+.menu-item {
+  background: black;
+  color: white;
+  padding: 5px;
+}
+
+.centered-text{
+  min-height: 100vh;
+  min-height: 100svh;          /* mobile-safe viewport height */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;     /* vertical centring */
+  align-items: center;         /* horizontal centring */
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+/* Optional: readable max width for text */
+.centered-text > *{
+  max-width: 70ch;
+}
+
+
+.semi-bg{
+  background-color: rgba(0, 0, 0, 0.5); /* semi-transparent background */
+  color: #fff;                          /* fully opaque text */
+  padding: 24px;
+  border-radius: 12px;
+}
+
+/* Image anchored to bottom */
+.bottom-image{
+  position: fixed;       /* always relative to viewport */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  max-width: 100%;
+  height: auto;
+
+  pointer-events: none;  /* optional: avoids blocking clicks */
+  z-index: 1;
+}
+
+#main-copy{
+  margin-top: -72vh;
+}
+
+
+</style>
+
+</head>
+<body>
+  <main class="wrap">
+    <div class="h-center">
+      <div id="header">
+        <div id="menu">
+          <a href="index.html" class="menu-item">Dance for Eternity</a>&nbsp;
+          <a href="lines-in-the-sand.html" class="menu-item">Lines in the Sand</a>&nbsp;
+          <a href="about.html" class="menu-item">About</a>&nbsp;
+          <a href="contact.html" class="menu-item">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="centered-text">
+              <div id="main-copy" class="semi-bg">
+          <p>
+            Michael is a Drama Centre, London trained actor. After a long career in TV, film and theatre he started writing and directing films. His first film was purchased by and shown on Channel 4, UK over a six year period and collectively his two films have won 11 awards and received 24 Official Selections at film festivals worldwide.          </p>
+        </div>
+      
+      
+    </div>
+  </main>
+</body>
+</html>
+
